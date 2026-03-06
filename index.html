@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flick Finance - Controle seus gastos pelo WhatsApp</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a1a2e;
+            background: #fafafa;
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 80px 24px 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4em;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span { color: #25D366; }
+
+        .hero p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .section {
+            padding: 60px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0f3460;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .feature {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .feature .icon {
+            font-size: 2.4em;
+            margin-bottom: 12px;
+        }
+
+        .feature h3 {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: #0f3460;
+        }
+
+        .feature p {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .how-it-works {
+            background: white;
+        }
+
+        .steps {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .step-num {
+            background: #0f3460;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-text h3 {
+            font-size: 1.05em;
+            margin-bottom: 4px;
+        }
+
+        .step-text p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .chat-demo {
+            background: #e5ddd5;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 380px;
+            margin: 0 auto 40px;
+            font-size: 0.95em;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            max-width: 80%;
+        }
+
+        .msg-user {
+            background: #dcf8c6;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-bot {
+            background: white;
+            border-bottom-left-radius: 4px;
+        }
+
+        .pricing {
+            background: #f0f4f8;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .plan {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .plan.featured {
+            border: 2px solid #25D366;
+            position: relative;
+        }
+
+        .plan.featured::before {
+            content: 'Popular';
+            background: #25D366;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .plan h3 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+
+        .plan .price {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #0f3460;
+            margin-bottom: 4px;
+        }
+
+        .plan .price span {
+            font-size: 0.4em;
+            font-weight: 400;
+            color: #999;
+        }
+
+        .plan ul {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .plan ul li {
+            padding: 6px 0;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .plan ul li::before {
+            content: '\2713';
+            color: #25D366;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .footer {
+            background: #16213e;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 24px;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #25D366;
+            text-decoration: none;
+        }
+
+        .privacy {
+            margin-top: 16px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Flick <span>Finance</span></h1>
+    <p>Controle seus gastos pelo WhatsApp. Simples, rapido e inteligente.</p>
+    <a href="https://wa.me/5594993023908?text=oi" class="cta-btn">Comecar gratis</a>
+</div>
+
+<div class="section">
+    <div class="chat-demo">
+        <div class="msg msg-user">uber 22 reais</div>
+        <div class="msg msg-bot">Registrado: uber - R$22,00 (transporte)</div>
+        <div class="msg msg-user">almoco 35 + cafe 8</div>
+        <div class="msg msg-bot">Registrados 2 gastos:<br>- almoco: R$35,00 (alimentacao)<br>- cafe: R$8,00 (alimentacao)<br><br>Total: R$43,00</div>
+        <div class="msg msg-user">/hoje</div>
+        <div class="msg msg-bot">Gastos de hoje: R$65,00<br>Transporte: R$22,00<br>Alimentacao: R$43,00</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Por que usar o Flick?</h2>
+    <div class="features">
+        <div class="feature">
+            <div class="icon">💬</div>
+            <h3>No WhatsApp</h3>
+            <p>Sem app para baixar. Registre gastos onde voce ja esta.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🧠</div>
+            <h3>Inteligente</h3>
+            <p>Entende linguagem natural e categoriza automaticamente.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🎙</div>
+            <h3>Audio</h3>
+            <p>Envie audio com seus gastos. A IA transcreve pra voce.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">📊</div>
+            <h3>Relatorios</h3>
+            <p>Veja seus gastos por dia, semana ou mes com um comando.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🔒</div>
+            <h3>Privado</h3>
+            <p>Seus dados sao so seus. Apague tudo quando quiser (LGPD).</p>
+        </div>
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <h3>Instantaneo</h3>
+            <p>Resposta em menos de 1 segundo. Sem espera.</p>
+        </div>
+    </div>
+</div>
+
+<div class="how-it-works section">
+    <h2>Como funciona</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+                <h3>Mande uma mensagem</h3>
+                <p>Envie seus gastos em texto natural: "uber 22", "mercado R$150".</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+                <h3>Receba confirmacao</h3>
+                <p>O bot registra, categoriza e confirma na hora.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+                <h3>Acompanhe seus gastos</h3>
+                <p>Use /hoje, /semana ou /mes para ver relatorios completos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="pricing section">
+    <h2>Planos</h2>
+    <div class="plans">
+        <div class="plan">
+            <h3>Gratis</h3>
+            <div class="price">R$0</div>
+            <ul>
+                <li>50 registros por mes</li>
+                <li>Categorizacao automatica</li>
+                <li>Relatorio diario</li>
+                <li>Suporte a audio</li>
+            </ul>
+        </div>
+        <div class="plan featured">
+            <h3>Premium</h3>
+            <div class="price">R$9,90 <span>/mes</span></div>
+            <ul>
+                <li>Registros ilimitados</li>
+                <li>Relatorios completos</li>
+                <li>Insights com IA</li>
+                <li>Suporte prioritario</li>
+            </ul>
+            <a href="https://wa.me/5594993023908?text=/upgrade" class="cta-btn" style="padding:12px 32px;font-size:1em;">Assinar</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Flick Finance &copy; 2026. Todos os direitos reservados.</p>
+    <p class="privacy">
+        <a href="mailto:wcacardoso@gmail.com">Contato</a> |
+        Seus dados estao protegidos pela LGPD.
+    </p>
+</div>
+
+</body>
+</html>
